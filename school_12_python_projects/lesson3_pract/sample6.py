@@ -5,6 +5,8 @@ current_mark = -1
 sum_marks = 0
 avg_marks = 0
 
+# Флаг разрешает первый ввод оценки. После каждого ввода спрашиваем,
+# нужно ли продолжать.
 is_run = True
 
 while is_run == True:
@@ -15,6 +17,7 @@ while is_run == True:
     sum_marks += current_mark
 
     user_answer = input("ввести ещё одну оценку (y/n)?: ")
+    # Следующая итерация будет только при точном ответе "y".
     if user_answer != "y":
         is_run = False
 
