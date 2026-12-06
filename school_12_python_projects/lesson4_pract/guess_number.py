@@ -16,6 +16,7 @@ comp_number = 0
 user_number = 0
 
 count_tries = 0
+max_count_tries = 0
 
 left_side = 0
 right_side = 0
@@ -38,25 +39,36 @@ while is_correct_input == False:
 if difficult_level == 1:
     left_side = 1
     right_side = 10
+    max_count_tries = 7
 elif difficult_level == 2:
     left_side = 1
     right_side = 100
+    max_count_tries = 13
 elif difficult_level == 3:
     left_side = 1
     right_side = 1000
+    max_count_tries = 20
 
 
 comp_number = random.randint(left_side, right_side)
-print(f"Я загадал число от {left_side} до {right_side}. Попробуй отгадай.")
+print(
+    f"Я загадал число от {left_side} до {right_side}. Попробуй отгадай. У тебя {max_count_tries} попыток"
+)
 print()
 
-while user_number != comp_number:
+while user_number != comp_number and count_tries < max_count_tries:
+
+    count_tries += 1
 
     is_correct_input = False
 
     while is_correct_input == False:
         try:
-            user_number = int(input(f"Введи число от {left_side} до {right_side}: "))
+            user_number = int(
+                input(
+                    f"Попытка № {count_tries} из {max_count_tries}. Введи число от {left_side} до {right_side}: "
+                )
+            )
 
             if user_number >= left_side and user_number <= right_side:
                 is_correct_input = True
@@ -67,8 +79,6 @@ while user_number != comp_number:
         except:
             print("Ошибка ввода. Ты ввел не число.")
 
-    count_tries += 1
-
     if user_number > comp_number:
         print("Введи поменьше")
         right_side = user_number - 1
@@ -76,7 +86,6 @@ while user_number != comp_number:
     elif user_number < comp_number:
         print("Введи побольше")
         left_side = user_number + 1
-
 
 print("Поздравляю ты угадал")
 print(f"На отгадывание ты затратил {count_tries} попыток")
