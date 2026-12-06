@@ -87,14 +87,18 @@ while user_number != comp_number and count_tries < max_count_tries:
         print("Введи побольше")
         left_side = user_number + 1
 
-print("Поздравляю ты угадал")
-print(f"На отгадывание ты затратил {count_tries} попыток")
 
-if count_tries >= 1 and count_tries <= 5:
-    print("Твоя оценка - гений")
-elif count_tries >= 6 and count_tries <= 10:
-    print("Твоя оценка - профи")
-elif count_tries >= 11 and count_tries <= 15:
-    print("Твоя оценка - середнячок")
+if user_number == comp_number:
+    print("Поздравляю ты угадал")
+    print(f"На отгадывание ты затратил {count_tries} попыток")
+
+    if count_tries >= 1 and count_tries <= 5:
+        print("Твоя оценка - гений")
+    elif count_tries >= 6 and count_tries <= 10:
+        print("Твоя оценка - профи")
+    elif count_tries >= 11 and count_tries <= 15:
+        print("Твоя оценка - середнячок")
+    else:
+        print("Твоя оценка - лузер")
 else:
-    print("Твоя оценка - лузер")
+    print("Ты проиграл - твои попытки закончились")
